@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #f6f1e7;
+  --color-ivory-soft: #faf7f1;
+  --color-linen: #ece4d4;
+  --color-parchment: #e4dac6;
+  --color-ink: #171412;
+  --color-ink-soft: #3a332e;
+  --color-muted: #655a51;
+  --color-burgundy: #5e1924;
+  --color-burgundy-deep: #3d1018;
+  --color-burgundy-night: #230c10;
+  --color-gold: #9e7b3b;
+  --color-gold-text: #7a5c24;
+  --color-gold-soft: #cbb07a;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-ground: #f6f1e7;
+  --bg-sheet: #faf7f1;
+  --ink-primary: #171412;
+  --ink-secondary: #3a332e;
+  --ink-muted: #655a51;
+  --accent-burgundy: #5e1924;
+  --accent-gold: #9e7b3b;
+  --rule-hairline: rgba(23, 20, 18, 0.14);
+  --rule-strong: rgba(23, 20, 18, 0.28);
+  --rule-gold: rgba(158, 123, 59, 0.42);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ground);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-ground);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Tactile uncoated paper grain overlay — zero network assets */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+::selection {
+  background-color: #5e1924;
+  color: #faf7f1;
+}
+
+/* Hairline utility rules */
+.rule-t {
+  border-top: 1px solid var(--rule-hairline);
+}
+.rule-b {
+  border-bottom: 1px solid var(--rule-hairline);
+}
+.rule-l {
+  border-left: 1px solid var(--rule-hairline);
+}
+.rule-r {
+  border-right: 1px solid var(--rule-hairline);
+}
+.rule-gold-b {
+  border-bottom: 1px solid var(--rule-gold);
+}
+
+/* Classic editorial drop cap */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  float: left;
+  font-size: 4.4rem;
+  line-height: 0.82;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: #5e1924;
+}
+
+/* Quiet typographic link underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  opacity: 0.45;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Accessible focus ring matching editorial palette */
+:focus-visible {
+  outline: 1.5px solid #5e1924;
+  outline-offset: 3px;
+}
+
+/* Refined thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #efe8da;
+}
+::-webkit-scrollbar-thumb {
+  background: #b9ad9b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5e1924;
+}
+
+/* Editorial underline inputs */
+.editorial-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(23, 20, 18, 0.26);
+  border-radius: 0;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  color: #171412;
+  transition: border-color 0.25s ease;
+}
+
+.editorial-input::placeholder {
+  color: rgba(101, 90, 81, 0.72);
+}
+
+.editorial-input:focus {
+  outline: none;
+  border-bottom-color: #5e1924;
+  box-shadow: 0 1px 0 0 #5e1924;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
