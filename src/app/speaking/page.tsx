@@ -36,8 +36,8 @@ export default function SpeakingPage() {
 
       {/* FEATURED TEDx TALK */}
       {tedx && tedx.youtubeId ? (
-        <section className="py-16 sm:py-24 bg-[#EFE8DA] rule-b">
-          <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+        <section className="py-12 sm:py-24 bg-[#EFE8DA] rule-b">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <Reveal className="lg:col-span-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#7A5C24] mb-4">
@@ -77,8 +77,8 @@ export default function SpeakingPage() {
       ) : null}
 
       {/* FULL CHRONOLOGICAL LEDGER */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-12 sm:py-24">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#7A5C24] mb-2">

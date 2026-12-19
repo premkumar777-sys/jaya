@@ -21,8 +21,8 @@ export default function GalleryPage() {
         meta="11 Curated Slots · 5 Categories"
       />
 
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-12 sm:py-24">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <Reveal>
             <GalleryGrid items={GALLERY_ITEMS} />
           </Reveal>

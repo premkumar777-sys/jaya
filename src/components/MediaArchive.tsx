@@ -19,7 +19,7 @@ export function MediaArchive({ items }: { items: MediaItem[] }) {
       <div
         role="tablist"
         aria-label="Filter media coverage"
-        className="flex flex-wrap items-center gap-x-8 gap-y-3 pb-5 mb-2 border-b border-[#171412]/16"
+        className="flex flex-nowrap sm:flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-3.5 sm:pb-5 mb-2 border-b border-[#171412]/16"
       >
         {MEDIA_FILTERS.map((cat) => {
           const active = filter === cat;
@@ -33,7 +33,7 @@ export function MediaArchive({ items }: { items: MediaItem[] }) {
               aria-selected={active}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`relative pb-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+              className={`relative shrink-0 whitespace-nowrap min-h-[40px] pb-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] transition-colors cursor-pointer ${
                 active ? "text-[#5E1924]" : "text-[#655A51] hover:text-[#171412]"
               }`}
             >
@@ -65,13 +65,13 @@ export function MediaArchive({ items }: { items: MediaItem[] }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 sm:py-10 items-baseline transition-colors hover:bg-[#EFE8DA]/55 px-2 sm:px-4 -mx-2 sm:-mx-4"
+                className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-10 items-baseline transition-colors hover:bg-[#EFE8DA]/55 sm:px-4 sm:-mx-4"
               >
-                <div className="md:col-span-3 flex flex-col gap-1">
+                <div className="md:col-span-3 flex flex-wrap md:flex-col items-baseline justify-between md:justify-start gap-1">
                   <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E1924]">
                     {item.outlet}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#655A51]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#655A51]">
                     {item.date} · {item.type}
                   </span>
                 </div>

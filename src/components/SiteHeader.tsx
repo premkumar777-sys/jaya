@@ -47,18 +47,18 @@ export function SiteHeader() {
             : "bg-[#F6F1E7]/98 border-b border-[#171412]/10"
         }`}
       >
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
-          <div className="flex h-[74px] items-center justify-between gap-6">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
+          <div className="flex h-[64px] sm:h-[74px] items-center justify-between gap-4 sm:gap-6">
             {/* Editorial Monogram Wordmark */}
             <Link
               href="/"
-              className="group flex items-center gap-3.5 shrink-0"
+              className="group flex items-center gap-3 sm:gap-3.5 shrink-0"
               aria-label="Jayalaxmi Aripina — Home"
             >
               <span className="relative flex h-9 w-9 items-center justify-center border border-[#5E1924]/45 text-[#5E1924] font-serif text-[16px] font-medium tracking-[0.06em] transition-colors duration-300 group-hover:bg-[#5E1924] group-hover:text-[#FAF7F1]">
                 {SITE.monogram}
               </span>
-              <span className="font-serif text-[20px] sm:text-[21px] font-medium tracking-[0.03em] text-[#171412] leading-none">
+              <span className="font-serif text-[19px] sm:text-[21px] font-medium tracking-[0.025em] text-[#171412] leading-none whitespace-nowrap">
                 {SITE.name}
               </span>
             </Link>
@@ -120,9 +120,9 @@ export function SiteHeader() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation-drawer"
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-                className="inline-flex h-10 w-10 items-center justify-center border border-[#171412]/25 text-[#171412] hover:border-[#5E1924] hover:text-[#5E1924] transition-colors"
+                className="inline-flex h-11 w-11 items-center justify-center border border-[#171412]/25 text-[#171412] hover:border-[#5E1924] hover:text-[#5E1924] transition-colors"
               >
-                {menuOpen ? <X className="h-4 w-4" strokeWidth={1.6} /> : <Menu className="h-4 w-4" strokeWidth={1.6} />}
+                {menuOpen ? <X className="h-4.5 w-4.5" strokeWidth={1.6} /> : <Menu className="h-4.5 w-4.5" strokeWidth={1.6} />}
               </button>
             </div>
           </div>
@@ -141,10 +141,10 @@ export function SiteHeader() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-40 bg-[#230C10] text-[#FAF7F1] pt-[92px] pb-10 px-6 sm:px-10 overflow-y-auto flex flex-col justify-between"
+            className="fixed inset-x-0 top-0 h-[100dvh] z-40 bg-[#230C10] text-[#FAF7F1] pt-[80px] sm:pt-[92px] pb-[max(2rem,env(safe-area-inset-bottom))] px-5 sm:px-10 overflow-y-auto flex flex-col justify-between"
           >
-            <nav className="max-w-xl mx-auto w-full my-auto py-8">
-              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#CBB07A] mb-8">
+            <nav className="max-w-xl mx-auto w-full my-auto py-4 sm:py-8">
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#CBB07A] mb-5 sm:mb-8">
                 Index
               </p>
               <ul className="divide-y divide-[#FAF7F1]/14 border-y border-[#FAF7F1]/14">
@@ -160,14 +160,14 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         onClick={() => setMenuOpen(false)}
-                        className="group flex items-baseline justify-between py-4 transition-colors"
+                        className="group flex items-center justify-between py-3.5 sm:py-4 min-h-[50px] transition-colors"
                       >
-                        <div className="flex items-baseline gap-5">
+                        <div className="flex items-baseline gap-4 sm:gap-5">
                           <span className="font-mono text-[11px] text-[#CBB07A]/80">
                             0{idx + 1}
                           </span>
                           <span
-                            className={`font-serif text-[2rem] sm:text-[2.4rem] leading-none transition-transform duration-300 group-hover:translate-x-1.5 ${
+                            className={`font-serif text-[1.72rem] sm:text-[2.4rem] leading-none transition-transform duration-300 group-hover:translate-x-1.5 ${
                               active ? "italic text-[#E8CFA0]" : "text-[#FAF7F1]"
                             }`}
                           >
@@ -175,7 +175,7 @@ export function SiteHeader() {
                           </span>
                         </div>
                         <ArrowUpRight
-                          className="h-4 w-4 text-[#CBB07A]/70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          className="h-4 w-4 shrink-0 text-[#CBB07A]/70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           strokeWidth={1.4}
                         />
                       </Link>
@@ -185,8 +185,8 @@ export function SiteHeader() {
               </ul>
             </nav>
 
-            <div className="max-w-xl mx-auto w-full flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#FAF7F1]/15">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E6DAC6]/70">
+            <div className="max-w-xl mx-auto w-full flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#FAF7F1]/15">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E6DAC6]/70">
                 {SITE.location}
               </span>
               <div className="flex items-center gap-6">
@@ -194,7 +194,7 @@ export function SiteHeader() {
                   href={SITE.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#CBB07A] hover:text-[#FAF7F1] transition-colors"
+                  className="py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#CBB07A] hover:text-[#FAF7F1] transition-colors"
                 >
                   LinkedIn ↗
                 </a>
@@ -202,7 +202,7 @@ export function SiteHeader() {
                   href={SITE.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#CBB07A] hover:text-[#FAF7F1] transition-colors"
+                  className="py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#CBB07A] hover:text-[#FAF7F1] transition-colors"
                 >
                   Instagram ↗
                 </a>

@@ -98,25 +98,25 @@ export function EditorialPlate({
     >
       {/* Subtle architectural double-hairline inner frame */}
       <div
-        className={`absolute inset-3.5 sm:inset-5 border ${tone.frame} pointer-events-none transition-opacity duration-500`}
+        className={`absolute inset-2.5 sm:inset-5 border ${tone.frame} pointer-events-none transition-opacity duration-500`}
         aria-hidden="true"
       />
 
       {/* Precision print-studio crop marks */}
       <span
-        className={`absolute top-2.5 left-2.5 w-3 h-3 border-t border-l ${tone.frame} opacity-80`}
+        className={`absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t border-l ${tone.frame} opacity-80`}
         aria-hidden="true"
       />
       <span
-        className={`absolute top-2.5 right-2.5 w-3 h-3 border-t border-r ${tone.frame} opacity-80`}
+        className={`absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t border-r ${tone.frame} opacity-80`}
         aria-hidden="true"
       />
       <span
-        className={`absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l ${tone.frame} opacity-80`}
+        className={`absolute bottom-1.5 left-1.5 sm:bottom-2.5 sm:left-2.5 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b border-l ${tone.frame} opacity-80`}
         aria-hidden="true"
       />
       <span
-        className={`absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r ${tone.frame} opacity-80`}
+        className={`absolute bottom-1.5 right-1.5 sm:bottom-2.5 sm:right-2.5 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b border-r ${tone.frame} opacity-80`}
         aria-hidden="true"
       />
 
@@ -133,24 +133,24 @@ export function EditorialPlate({
       </svg>
 
       {/* Content */}
-      <div className="relative h-full w-full flex flex-col justify-between p-6 sm:p-8">
+      <div className="relative h-full w-full flex flex-col justify-between p-4 sm:p-8">
         <div className="flex items-center justify-between gap-2">
-          <span className={`font-mono text-[10px] uppercase tracking-[0.22em] ${tone.accent}`}>
+          <span className={`font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.22em] whitespace-nowrap ${tone.accent}`}>
             {plate.plateCode}
           </span>
-          <span className={`font-mono text-[10px] uppercase tracking-[0.18em] ${tone.muted}`}>
-            Photograph Pending
+          <span className={`font-mono text-[8.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] whitespace-nowrap ${tone.muted}`}>
+            Photo Pending
           </span>
         </div>
 
         <div className="my-auto text-center px-2">
-          <div className={`w-10 h-px ${tone.rule} mx-auto mb-5`} aria-hidden="true" />
-          <p className={`font-serif italic text-[clamp(1.35rem,2.4vw,2rem)] leading-tight ${tone.text}`}>
+          <div className={`w-8 sm:w-10 h-px ${tone.rule} mx-auto mb-3.5 sm:mb-5`} aria-hidden="true" />
+          <p className={`font-serif italic text-[clamp(1.2rem,2.4vw,2rem)] leading-tight ${tone.text}`}>
             {plate.label}
           </p>
           {showHint ? (
             <p
-              className={`mt-3 text-[12px] sm:text-[13px] leading-relaxed max-w-[28ch] mx-auto ${tone.muted}`}
+              className={`mt-2.5 sm:mt-3 text-[11.5px] sm:text-[13px] leading-relaxed max-w-[26ch] sm:max-w-[28ch] mx-auto ${tone.muted}`}
             >
               {plate.hint}
             </p>
@@ -158,10 +158,10 @@ export function EditorialPlate({
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <span className={`font-mono text-[9px] uppercase tracking-[0.2em] ${tone.muted}`}>
-            Jayalaxmi Aripina Archive
+          <span className={`font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.14em] sm:tracking-[0.2em] truncate ${tone.muted}`}>
+            Jayalaxmi Aripina
           </span>
-          <span className={`font-mono text-[9px] uppercase tracking-[0.16em] ${tone.muted}`}>
+          <span className={`font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.14em] sm:tracking-[0.16em] shrink-0 ${tone.muted}`}>
             {plate.aspect}
           </span>
         </div>

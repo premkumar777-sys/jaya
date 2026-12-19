@@ -90,11 +90,36 @@ body::before {
   font-family: var(--font-serif);
   font-weight: 500;
   float: left;
-  font-size: 4.4rem;
-  line-height: 0.82;
-  padding-right: 0.65rem;
-  padding-top: 0.25rem;
+  font-size: 3.35rem;
+  line-height: 0.84;
+  padding-right: 0.55rem;
+  padding-top: 0.2rem;
   color: #5e1924;
+}
+
+@media (min-width: 640px) {
+  .editorial-dropcap::first-letter {
+    font-size: 4.4rem;
+    line-height: 0.82;
+    padding-right: 0.65rem;
+    padding-top: 0.25rem;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal mobile swipe strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive touch polish */
+a,
+button {
+  -webkit-tap-highlight-color: rgba(94, 25, 36, 0.08);
+  touch-action: manipulation;
 }
 
 /* Quiet typographic link underline */
@@ -145,15 +170,16 @@ body::before {
   background: #5e1924;
 }
 
-/* Editorial underline inputs */
+/* Editorial underline inputs — 16px floor prevents iOS auto-zoom on focus */
 .editorial-input {
   width: 100%;
+  min-height: 44px;
   background: transparent;
   border: 0;
   border-bottom: 1px solid rgba(23, 20, 18, 0.26);
   border-radius: 0;
   padding: 0.75rem 0;
-  font-size: 1rem;
+  font-size: 16px;
   color: #171412;
   transition: border-color 0.25s ease;
 }

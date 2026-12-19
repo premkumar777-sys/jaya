@@ -22,8 +22,8 @@ export default function ContactPage() {
         meta={SITE.location}
       />
 
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-12 sm:py-24">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
             {/* Direct Channels Column */}
             <Reveal className="lg:col-span-4 space-y-10">
@@ -101,11 +101,11 @@ export default function ContactPage() {
 
             {/* Form Column */}
             <Reveal delay={0.1} className="lg:col-span-8">
-              <div className="bg-[#FAF7F1] border border-[#171412]/14 p-7 sm:p-11">
+              <div className="bg-[#FAF7F1] border border-[#171412]/14 p-5 sm:p-11">
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#7A5C24] mb-2">
                   Send a Message
                 </p>
-                <h2 className="font-serif font-normal text-[2rem] sm:text-[2.4rem] leading-tight text-[#171412] mb-9">
+                <h2 className="font-serif font-normal text-[1.75rem] sm:text-[2.4rem] leading-tight text-[#171412] mb-7 sm:mb-9">
                   Public &amp; institutional inquiry
                 </h2>
                 <ContactForm />

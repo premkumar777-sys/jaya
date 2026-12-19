@@ -26,14 +26,14 @@ export default function WorkPage() {
       {/* QUICK CHAPTER JUMP INDEX */}
       <nav
         aria-label="Work pillars"
-        className="bg-[#FAF7F1] rule-b overflow-x-auto"
+        className="bg-[#FAF7F1] rule-b overflow-x-auto no-scrollbar"
       >
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14 flex items-center gap-8 py-4 min-w-max">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14 flex items-center gap-6 sm:gap-8 py-3 min-w-max">
           {WORK_PILLARS.map((pillar) => (
             <a
               key={pillar.slug}
               href={`#${pillar.slug}`}
-              className="group inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#3A332E] hover:text-[#5E1924] transition-colors"
+              className="group inline-flex items-center gap-2 min-h-[38px] font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.16em] text-[#3A332E] hover:text-[#5E1924] transition-colors whitespace-nowrap"
             >
               <span className="text-[#7A5C24]">{pillar.numeral}.</span>
               <span>{pillar.eyebrow}</span>
@@ -52,11 +52,11 @@ export default function WorkPage() {
             <section
               key={pillar.slug}
               id={pillar.slug}
-              className={`py-16 sm:py-24 scroll-mt-20 ${
+              className={`py-12 sm:py-24 scroll-mt-20 ${
                 isAttribution ? "bg-[#EFE8DA]" : ""
               }`}
             >
-              <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+              <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                   {/* Text Column */}
                   <Reveal
@@ -134,8 +134,8 @@ export default function WorkPage() {
       </div>
 
       {/* RECORDED LEADERSHIP SNAPSHOT */}
-      <section className="py-20 sm:py-24 bg-[#3D1018] text-[#FAF7F1]">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-14 sm:py-24 bg-[#3D1018] text-[#FAF7F1]">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D7BC86] mb-3">
@@ -153,7 +153,7 @@ export default function WorkPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#CBB07A]/25 border border-[#CBB07A]/25">
             {LEADERSHIP_METRICS.map((item) => (
-              <div key={item.label} className="bg-[#3D1018] p-7 sm:p-8 flex flex-col justify-between">
+              <div key={item.label} className="bg-[#3D1018] p-5 sm:p-8 flex flex-col justify-between">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D7BC86]">
                     {item.period}

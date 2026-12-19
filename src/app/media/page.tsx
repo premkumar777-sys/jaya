@@ -28,8 +28,8 @@ export default function MediaPage() {
 
       {/* FEATURED VIDEO */}
       {tedx && tedx.youtubeId ? (
-        <section className="py-16 sm:py-20 bg-[#FAF7F1] rule-b">
-          <div className="mx-auto max-w-[1100px] px-6 sm:px-10 lg:px-14">
+        <section className="py-12 sm:py-20 bg-[#FAF7F1] rule-b">
+          <div className="mx-auto max-w-[1100px] px-5 sm:px-10 lg:px-14">
             <Reveal>
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#7A5C24] mb-5">
                 Featured Video · {tedx.outlet} · {tedx.date}
@@ -46,15 +46,15 @@ export default function MediaPage() {
       ) : null}
 
       {/* FULL ARCHIVE */}
-      <section className="py-16 sm:py-24 rule-b">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-12 sm:py-24 rule-b">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <MediaArchive items={MEDIA_ITEMS} />
         </div>
       </section>
 
       {/* PRESS KIT / FUTURE CLIPPINGS NOTE */}
-      <section className="py-16 sm:py-20 bg-[#EFE8DA]">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <section className="py-12 sm:py-20 bg-[#EFE8DA]">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8">
           <Reveal>
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#7A5C24] mb-2">
               Press Inquiries &amp; Archive Expansion

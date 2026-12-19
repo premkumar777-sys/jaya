@@ -5,9 +5,9 @@ import { NAVIGATION, SITE } from "@/data/site";
 export function SiteFooter() {
   return (
     <footer className="bg-[#230C10] text-[#FAF7F1] border-t border-[#9E7B3B]/35">
-      <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14 pt-16 pb-12 md:pt-24 md:pb-14">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14 pt-12 pb-10 md:pt-24 md:pb-14">
         {/* Top Colophon Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#FAF7F1]/14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 pb-11 md:pb-14 border-b border-[#FAF7F1]/14">
           {/* Identity */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3.5 mb-6">

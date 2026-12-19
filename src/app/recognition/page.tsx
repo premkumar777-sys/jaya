@@ -25,8 +25,8 @@ export default function RecognitionPage() {
       />
 
       {/* FEATURED 2026 DOSSIER */}
-      <section className="bg-[#3D1018] text-[#FAF7F1] py-16 sm:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="bg-[#3D1018] text-[#FAF7F1] py-12 sm:py-24">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#CBB07A]/30 pb-8 lg:pb-0 lg:pr-10">
               <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#D7BC86] mb-3">
@@ -67,8 +67,8 @@ export default function RecognitionPage() {
       </section>
 
       {/* FULL FILTERABLE LEDGER */}
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-12 sm:py-24">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <RecognitionLedger awards={AWARDS} />
         </div>
       </section>

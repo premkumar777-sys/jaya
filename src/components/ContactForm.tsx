@@ -270,11 +270,11 @@ export function ContactForm() {
         </div>
       ) : null}
 
-      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6">
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="group inline-flex items-center justify-center gap-3 bg-[#5E1924] px-8 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FAF7F1] transition-colors hover:bg-[#3D1018] disabled:opacity-60 cursor-pointer"
+          className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#5E1924] px-8 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FAF7F1] transition-colors hover:bg-[#3D1018] disabled:opacity-60 cursor-pointer"
         >
           {status === "submitting" ? "Sending…" : "Send Inquiry"}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />

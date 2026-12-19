@@ -39,8 +39,8 @@ export default function AboutPage() {
       />
 
       {/* BIOGRAPHY SPREAD */}
-      <section className="py-16 sm:py-24 rule-b">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-12 sm:py-24 rule-b">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Long Biography */}
             <Reveal className="lg:col-span-7">
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 sizes="(max-width: 1024px) 92vw, 38vw"
               />
 
-              <aside className="bg-[#FAF7F1] border border-[#171412]/15 p-7 sm:p-8">
+              <aside className="bg-[#FAF7F1] border border-[#171412]/15 p-5 sm:p-8">
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#5E1924] pb-4 rule-b">
                   Short Biography · Press &amp; Speaker Kit
                 </p>
@@ -80,8 +80,8 @@ export default function AboutPage() {
       </section>
 
       {/* EDUCATION & LEADERSHIP ROLES */}
-      <section className="py-16 sm:py-24 bg-[#EFE8DA] rule-b">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-12 sm:py-24 bg-[#EFE8DA] rule-b">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14">
             {/* Education */}
             <Reveal className="lg:col-span-6">
@@ -136,8 +136,8 @@ export default function AboutPage() {
       </section>
 
       {/* VERTICAL ARCHIVAL TIMELINE */}
-      <section className="py-20 sm:py-28 rule-b">
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+      <section className="py-14 sm:py-28 rule-b">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-10 lg:px-14">
           <Reveal className="mb-14">
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#7A5C24] flex items-center gap-3 mb-4">
               <span className="inline-block w-8 h-px bg-[#9E7B3B]" aria-hidden="true" />
@@ -186,7 +186,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/work"
-              className="group inline-flex items-center gap-3 bg-[#5E1924] px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FAF7F1] hover:bg-[#3D1018] transition-colors"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#5E1924] px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#FAF7F1] hover:bg-[#3D1018] transition-colors"
             >
               Explore My Work
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />

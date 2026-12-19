@@ -52,11 +52,11 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   return (
     <div>
-      {/* Filter Bar */}
+      {/* Filter Bar — horizontal swipe strip on mobile */}
       <div
         role="tablist"
         aria-label="Filter gallery photographs by category"
-        className="flex flex-wrap items-center gap-x-7 gap-y-3 pb-5 mb-12 border-b border-[#171412]/16"
+        className="flex flex-nowrap sm:flex-wrap items-center gap-x-6 sm:gap-x-7 gap-y-3 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-3.5 sm:pb-5 mb-8 sm:mb-12 border-b border-[#171412]/16"
       >
         {GALLERY_CATEGORIES.map((cat) => {
           const active = category === cat;
@@ -75,7 +75,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 setCategory(cat);
                 setActiveIndex(null);
               }}
-              className={`relative pb-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+              className={`relative shrink-0 whitespace-nowrap min-h-[40px] pb-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.16em] transition-colors cursor-pointer ${
                 active ? "text-[#5E1924]" : "text-[#655A51] hover:text-[#171412]"
               }`}
             >
@@ -152,22 +152,22 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.24 }}
-            className="fixed inset-0 z-[100] bg-[#180A0D]/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-[100] bg-[#180A0D]/95 backdrop-blur-sm flex items-center justify-center p-3 sm:p-8"
             onClick={closeLightbox}
           >
             <div
-              className="relative w-full max-w-4xl bg-[#F6F1E7] text-[#171412] border border-[#CBB07A]/40 p-5 sm:p-8"
+              className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto bg-[#F6F1E7] text-[#171412] border border-[#CBB07A]/40 p-4 sm:p-8"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between gap-4 pb-4 mb-5 rule-b">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#7A5C24]">
+              <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 sm:pb-4 sm:mb-5 rule-b">
+                <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#7A5C24] leading-snug">
                   {activeItem.plate.plateCode} · {activeItem.category} ({activeIndex + 1}/{visible.length})
                 </span>
                 <button
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close photograph viewer"
-                  className="inline-flex h-9 w-9 items-center justify-center border border-[#171412]/25 text-[#171412] hover:bg-[#5E1924] hover:border-[#5E1924] hover:text-[#FAF7F1] transition-colors cursor-pointer"
+                  className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center border border-[#171412]/25 text-[#171412] hover:bg-[#5E1924] hover:border-[#5E1924] hover:text-[#FAF7F1] transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -175,27 +175,27 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
               <EditorialPlate
                 plate={activeItem.plate}
-                aspectOverride="aspect-[16/10]"
+                aspectOverride="aspect-[4/3] sm:aspect-[16/10]"
                 sizes="(max-width: 1024px) 92vw, 860px"
               />
 
-              <div className="mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+              <div className="mt-4 sm:mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-5">
                 <div>
-                  <h3 className="font-serif text-[1.75rem] leading-tight text-[#171412]">
+                  <h3 className="font-serif text-[1.45rem] sm:text-[1.75rem] leading-tight text-[#171412]">
                     {activeItem.title}
                   </h3>
-                  <p className="mt-1.5 text-[15px] text-[#3A332E]">
+                  <p className="mt-1.5 text-[14px] sm:text-[15px] text-[#3A332E]">
                     {activeItem.caption} — {activeItem.location}, {activeItem.year}
                   </p>
                 </div>
 
                 {visible.length > 1 ? (
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2.5 shrink-0">
                     <button
                       type="button"
                       onClick={showPrev}
                       aria-label="Previous photograph"
-                      className="inline-flex h-10 w-10 items-center justify-center border border-[#171412]/25 hover:bg-[#5E1924] hover:border-[#5E1924] hover:text-[#FAF7F1] transition-colors cursor-pointer"
+                      className="inline-flex h-11 w-11 items-center justify-center border border-[#171412]/25 hover:bg-[#5E1924] hover:border-[#5E1924] hover:text-[#FAF7F1] transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -203,7 +203,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                       type="button"
                       onClick={showNext}
                       aria-label="Next photograph"
-                      className="inline-flex h-10 w-10 items-center justify-center border border-[#171412]/25 hover:bg-[#5E1924] hover:border-[#5E1924] hover:text-[#FAF7F1] transition-colors cursor-pointer"
+                      className="inline-flex h-11 w-11 items-center justify-center border border-[#171412]/25 hover:bg-[#5E1924] hover:border-[#5E1924] hover:text-[#FAF7F1] transition-colors cursor-pointer"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

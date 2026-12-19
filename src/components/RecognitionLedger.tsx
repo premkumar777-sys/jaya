@@ -21,11 +21,11 @@ export function RecognitionLedger({ awards }: { awards: AwardEntry[] }) {
 
   return (
     <div>
-      {/* Minimal Filter Tabs */}
+      {/* Minimal Filter Tabs — horizontal swipe strip on mobile */}
       <div
         role="tablist"
         aria-label="Filter awards by category"
-        className="flex flex-wrap items-center gap-x-8 gap-y-3 pb-5 mb-2 border-b border-[#171412]/16"
+        className="flex flex-nowrap sm:flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-3.5 sm:pb-5 mb-2 border-b border-[#171412]/16"
       >
         {FILTERS.map((cat) => {
           const active = filter === cat;
@@ -41,7 +41,7 @@ export function RecognitionLedger({ awards }: { awards: AwardEntry[] }) {
               aria-selected={active}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`relative pb-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+              className={`relative shrink-0 whitespace-nowrap min-h-[40px] pb-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] transition-colors cursor-pointer ${
                 active ? "text-[#5E1924]" : "text-[#655A51] hover:text-[#171412]"
               }`}
             >
