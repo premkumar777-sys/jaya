@@ -116,7 +116,11 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                     plate={item.plate}
                     showHint={false}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    aspectOverride="aspect-[4/3]"
+                    aspectOverride={
+                      item.plate.src && item.plate.aspect === "portrait"
+                        ? "aspect-[4/5]"
+                        : "aspect-[4/3]"
+                    }
                   />
                 </div>
                 <figcaption className="mt-4 pt-3 border-t border-[#171412]/14">
@@ -175,7 +179,11 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
               <EditorialPlate
                 plate={activeItem.plate}
-                aspectOverride="aspect-[4/3] sm:aspect-[16/10]"
+                aspectOverride={
+                  activeItem.plate.src && activeItem.plate.aspect === "portrait"
+                    ? "aspect-[3/4] max-h-[62dvh] max-w-[460px] mx-auto"
+                    : "aspect-[4/3] sm:aspect-[16/10]"
+                }
                 sizes="(max-width: 1024px) 92vw, 860px"
               />
 

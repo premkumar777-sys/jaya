@@ -121,10 +121,18 @@ export default function WorkPage() {
                       isReversed ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <EditorialPlate
-                      plate={pillar.plate}
-                      sizes="(max-width: 1024px) 92vw, 46vw"
-                    />
+                    <div
+                      className={
+                        pillar.plate.aspect === "portrait"
+                          ? "max-w-[460px] mx-auto"
+                          : ""
+                      }
+                    >
+                      <EditorialPlate
+                        plate={pillar.plate}
+                        sizes="(max-width: 1024px) 92vw, 46vw"
+                      />
+                    </div>
                   </Reveal>
                 </div>
               </div>
